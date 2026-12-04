@@ -1,0 +1,1499 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Информатика, 3 класс — Деление текста на абзацы, исправление ошибок в тексте (04.12.2026)</title>
+  <style>
+    :root {
+      --bg: #f0f9ff;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --primary-light: #e0f2fe;
+      --accent: #f59e0b;
+      --accent-light: #fef3c7;
+      --purple: #7c3aed;
+      --purple-light: #ede9fe;
+      --success: #15803d;
+      --success-light: #dcfce7;
+      --danger: #dc2626;
+      --danger-light: #fee2e2;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --radius: 16px;
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 17px;
+      padding-bottom: 48px;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Header */
+    .lesson-header {
+      background: linear-gradient(135deg, #0369a1 0%, #0284c7 52%, #7c3aed 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .meta-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .lesson-header h1 {
+      font-size: clamp(21px, 4.2vw, 29px);
+      line-height: 1.28;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .lesson-subtitle {
+      font-size: 15px;
+      color: #e0f2fe;
+    }
+
+    /* Progress bar */
+    .progress-wrapper {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+      border: 2px solid #bae6fd;
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 25%;
+      background: linear-gradient(90deg, #0284c7, #10b981);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 680px) {
+      .nav-tabs {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .tab-btn {
+      min-height: 54px;
+      padding: 10px 12px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn small {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .tab-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .tab-btn.active small {
+      color: var(--primary-dark);
+    }
+
+    .tab-btn.done {
+      border-color: #86efac;
+    }
+
+    /* Stage panels */
+    .stage-panel {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .stage-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 2px solid #e2e8f0;
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .card h2 {
+      font-size: 21px;
+      color: var(--primary-dark);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card h3 {
+      font-size: 18px;
+      color: var(--text);
+      margin: 14px 0 8px;
+    }
+
+    .card p {
+      margin-bottom: 10px;
+    }
+
+    .card ul, .card ol {
+      padding-left: 24px;
+      margin-bottom: 12px;
+    }
+
+    .card li {
+      margin-bottom: 8px;
+    }
+
+    /* Keycap styling */
+    .keycap {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 8px;
+      background: #f8fafc;
+      border: 2px solid #64748b;
+      border-bottom-width: 4px;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 14px;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 0 2px;
+      vertical-align: middle;
+    }
+
+    .keycap-enter { background: #dcfce7; border-color: #15803d; color: #14532d; }
+    .keycap-bs { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
+    .keycap-del { background: #fef3c7; border-color: #d97706; color: #92400e; }
+    .keycap-nav { background: #dbeafe; border-color: #2563eb; color: #1e3a8a; }
+
+    .callout {
+      background: var(--accent-light);
+      border-left: 5px solid var(--accent);
+      padding: 13px 15px;
+      border-radius: 10px;
+      margin: 12px 0;
+      font-size: 16px;
+    }
+
+    .callout-info {
+      background: var(--primary-light);
+      border-left: 5px solid var(--primary);
+      padding: 13px 15px;
+      border-radius: 10px;
+      margin: 12px 0;
+      font-size: 16px;
+    }
+
+    /* Mind Map */
+    .mindmap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .mm-node {
+      min-height: 54px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background: var(--surface-alt);
+      cursor: pointer;
+      text-align: left;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.2s ease;
+    }
+
+    .mm-node:hover, .mm-node.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .mm-detail-box {
+      background: #f8fafc;
+      border: 2px solid var(--primary);
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 10px;
+    }
+
+    .mm-detail-box h4 {
+      color: var(--primary-dark);
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    /* SVG Stage */
+    .svg-stage {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+      margin: 12px 0;
+    }
+
+    .svg-stage svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* Live Cursor Lab */
+    .editor-screen {
+      background: #ffffff;
+      border: 3px solid #38bdf8;
+      border-radius: 14px;
+      padding: 18px;
+      min-height: 98px;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 23px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      color: #0f172a;
+      margin: 12px 0;
+      line-height: 1.7;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .cursor-bar {
+      display: inline-block;
+      width: 4px;
+      height: 28px;
+      background: #dc2626;
+      vertical-align: middle;
+      margin: 0 1px;
+      animation: blink 0.9s infinite;
+      border-radius: 2px;
+    }
+
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0.15; }
+    }
+
+    .key-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    .vkey-btn {
+      min-height: 48px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 2px solid #64748b;
+      border-bottom-width: 4px;
+      background: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      color: #0f172a;
+      transition: transform 0.1s ease;
+    }
+
+    .vkey-btn:active {
+      transform: translateY(2px);
+    }
+
+    .vkey-bs { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
+    .vkey-del { background: #fef3c7; border-color: #d97706; color: #92400e; }
+    .vkey-enter { background: #dcfce7; border-color: #15803d; color: #14532d; }
+    .vkey-nav { background: #dbeafe; border-color: #2563eb; color: #1e3a8a; }
+    .vkey-undo { background: #ede9fe; border-color: #7c3aed; color: #5b21b6; }
+
+    /* Error Types Grid */
+    .err-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .err-card {
+      border: 2px solid #e2e8f0;
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 15px;
+    }
+
+    .err-card strong {
+      display: block;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+
+    .red-wave {
+      text-decoration: underline wavy #dc2626;
+      text-underline-offset: 4px;
+      font-weight: 700;
+    }
+
+    /* Buttons */
+    .btn {
+      min-height: 48px;
+      padding: 10px 20px;
+      border-radius: 12px;
+      border: none;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.2s ease, transform 0.1s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: #cbd5e1;
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #ffffff;
+    }
+
+    .stage-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    /* Practice 1: Paragraph Splitter */
+    .story-box {
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 16px;
+      margin: 12px 0;
+      line-height: 2.15;
+      font-size: 17px;
+    }
+
+    .enter-toggle {
+      display: inline-flex;
+      align-items: center;
+      min-height: 38px;
+      padding: 4px 11px;
+      margin: 2px 6px;
+      border-radius: 8px;
+      border: 2px dashed #94a3b8;
+      background: #ffffff;
+      color: #475569;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      vertical-align: middle;
+    }
+
+    .enter-toggle.active {
+      border-style: solid;
+      border-color: #15803d;
+      background: #dcfce7;
+      color: #14532d;
+    }
+
+    .para-break {
+      display: block;
+      height: 12px;
+    }
+
+    .para-indent {
+      display: inline-block;
+      width: 26px;
+    }
+
+    /* Practice 2: Backspace vs Delete */
+    .word-task-item {
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      background: var(--surface-alt);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .word-display {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: #0f172a;
+      background: #ffffff;
+      padding: 6px 14px;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      display: inline-block;
+      margin-bottom: 4px;
+    }
+
+    .word-hint {
+      font-size: 14px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .sort-btns {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .choice-pill {
+      min-height: 46px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .choice-pill.picked {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Inputs */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin: 12px 0;
+    }
+
+    .calc-field label {
+      display: block;
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .text-input {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      font-size: 16px;
+      background: #ffffff;
+      color: var(--text);
+    }
+
+    .text-input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .feedback-box {
+      margin-top: 12px;
+      padding: 12px 15px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      display: none;
+    }
+
+    .feedback-box.ok {
+      display: block;
+      background: var(--success-light);
+      color: var(--success);
+      border: 2px solid #86efac;
+    }
+
+    .feedback-box.err {
+      display: block;
+      background: var(--danger-light);
+      color: var(--danger);
+      border: 2px solid #fca5a5;
+    }
+
+    /* Quiz */
+    .quiz-question {
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+      background: var(--surface-alt);
+    }
+
+    .quiz-question h4 {
+      font-size: 17px;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .option-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 46px;
+      padding: 8px 12px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      background: #ffffff;
+      margin-bottom: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .option-label input {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .q-explain {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 15px;
+      display: none;
+    }
+
+    .q-explain.correct {
+      display: block;
+      background: var(--success-light);
+      color: var(--success);
+    }
+
+    .q-explain.wrong {
+      display: block;
+      background: var(--danger-light);
+      color: var(--danger);
+    }
+
+    /* Result Certificate */
+    .result-card {
+      display: none;
+      border: 3px solid var(--primary);
+      border-radius: 18px;
+      padding: 22px;
+      background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%);
+      margin-top: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .result-card.visible {
+      display: block;
+    }
+
+    .grade-badge {
+      display: inline-block;
+      padding: 12px 22px;
+      border-radius: 14px;
+      font-size: 24px;
+      font-weight: 800;
+      margin: 12px 0;
+    }
+
+    .grade-5 { background: #dcfce7; color: #15803d; border: 2px solid #22c55e; }
+    .grade-4 { background: #dbeafe; color: #1d4ed8; border: 2px solid #3b82f6; }
+    .grade-3 { background: #fef3c7; color: #b45309; border: 2px solid #f59e0b; }
+    .grade-2 { background: #fee2e2; color: #b91c1c; border: 2px solid #ef4444; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="lesson-header">
+      <div class="meta-badges">
+        <span class="badge">Предмет: Информатика</span>
+        <span class="badge">3 класс</span>
+        <span class="badge">Дата урока: 04.12.2026</span>
+        <span class="badge">Время: 45 минут</span>
+      </div>
+      <h1>Деление текста на абзацы, исправление ошибок в тексте</h1>
+      <p class="lesson-subtitle">Увлекательный интерактивный урок: узнай секреты клавиш Enter, Backspace и Delete, поработай с «живым курсором», раздели рассказ на абзацы, исправь опечатки и получи оценку!</p>
+    </header>
+
+    <!-- Progress -->
+    <div class="progress-wrapper">
+      <div class="progress-top">
+        <span id="stageLabel">Этап 1 из 4: Что такое абзац и клавиши-помощники</span>
+        <span id="progressPercent">25%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <!-- Stage Navigation -->
+    <nav class="nav-tabs" aria-label="Этапы урока">
+      <button class="tab-btn active" data-stage="1" onclick="goToStage(1)">
+        <span>1. Абзацы и клавиши</span>
+        <small>Знакомимся с темой (10 мин)</small>
+      </button>
+      <button class="tab-btn" data-stage="2" onclick="goToStage(2)">
+        <span>2. Живой курсор</span>
+        <small>Учимся исправлять (10 мин)</small>
+      </button>
+      <button class="tab-btn" data-stage="3" onclick="goToStage(3)">
+        <span>3. Игры-тренажёры</span>
+        <small>3 задания (15 мин)</small>
+      </button>
+      <button class="tab-btn" data-stage="4" onclick="goToStage(4)">
+        <span>4. Проверка знаний</span>
+        <small>Итоговый тест (10 мин)</small>
+      </button>
+    </nav>
+
+    <!-- STAGE 1 -->
+    <section class="stage-panel active" id="stage-1">
+      <div class="card">
+        <h2>1. Зачем делить текст на абзацы?</h2>
+        <p>Представь, что твой любимый рассказ написан одной длинной-длинной строкой без остановок. Читать такой сплошной текст очень трудно! Поэтому текст делят на части — <strong>абзацы</strong>.</p>
+        <p><strong>Абзац</strong> — это часть текста, которая рассказывает об одной законченной мысли. Каждый новый абзац начинается с <strong>новой строки</strong> (часто с небольшого отступа — «красной строки»).</p>
+
+        <!-- SVG Diagram: Solid Text vs Paragraphs -->
+        <div class="svg-stage">
+          <svg viewBox="0 0 740 195" width="740" height="195" role="img" aria-label="Сравнение сплошного текста и текста с абзацами">
+            <rect x="18" y="14" width="318" height="165" rx="14" fill="#fee2e2" stroke="#ef4444" stroke-width="2"/>
+            <text x="177" y="40" text-anchor="middle" fill="#991b1b" font-size="14" font-weight="bold">Сплошной текст (трудно читать)</text>
+            <rect x="38" y="58" width="278" height="12" rx="5" fill="#fca5a5"/>
+            <rect x="38" y="78" width="278" height="12" rx="5" fill="#fca5a5"/>
+            <rect x="38" y="98" width="278" height="12" rx="5" fill="#fca5a5"/>
+            <rect x="38" y="118" width="278" height="12" rx="5" fill="#fca5a5"/>
+            <rect x="38" y="138" width="210" height="12" rx="5" fill="#fca5a5"/>
+
+            <text x="370" y="88" text-anchor="middle" fill="#0369a1" font-size="13" font-weight="bold">Нажали</text>
+            <rect x="342" y="96" width="56" height="28" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+            <text x="370" y="114" text-anchor="middle" fill="#14532d" font-size="12" font-weight="bold">Enter &#8629;</text>
+
+            <rect x="406" y="14" width="316" height="165" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+            <text x="564" y="40" text-anchor="middle" fill="#14532d" font-size="14" font-weight="bold">Текст с абзацами (удобно и красиво!)</text>
+            <rect x="448" y="56" width="252" height="11" rx="5" fill="#4ade80"/>
+            <rect x="426" y="74" width="225" height="11" rx="5" fill="#4ade80"/>
+
+            <rect x="448" y="102" width="252" height="11" rx="5" fill="#38bdf8"/>
+            <rect x="426" y="120" width="200" height="11" rx="5" fill="#38bdf8"/>
+
+            <rect x="448" y="148" width="252" height="11" rx="5" fill="#a78bfa"/>
+          </svg>
+        </div>
+
+        <div class="callout-info">
+          <strong>Главное правило:</strong> в конце обычной строки нажимать <span class="keycap keycap-enter">Enter &#8629;</span> <strong>НЕ нужно</strong> — компьютер сам перенесёт слово на следующую строку! Нажимай <span class="keycap keycap-enter">Enter &#8629;</span> только там, где начинается <strong>новый абзац</strong>.
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>2. Ментальная карта: 5 главных клавиш-помощников</h2>
+        <p>Нажимай на кнопки ниже, чтобы открыть секрет каждой клавиши:</p>
+
+        <div class="mindmap-grid" id="keyNodes">
+          <button class="mm-node selected" onclick="selectKeyNode(0, this)">
+            <span>&#8629; Клавиша Enter</span>
+            <span>&#9662;</span>
+          </button>
+          <button class="mm-node" onclick="selectKeyNode(1, this)">
+            <span>&#8592; Клавиша Backspace</span>
+            <span>&#9662;</span>
+          </button>
+          <button class="mm-node" onclick="selectKeyNode(2, this)">
+            <span>&#10006; Клавиша Delete</span>
+            <span>&#9662;</span>
+          </button>
+          <button class="mm-node" onclick="selectKeyNode(3, this)">
+            <span>&#8596; Клавиши-стрелки</span>
+            <span>&#9662;</span>
+          </button>
+          <button class="mm-node" onclick="selectKeyNode(4, this)">
+            <span>&#9251; Пробел и Отмена</span>
+            <span>&#9662;</span>
+          </button>
+        </div>
+
+        <div class="mm-detail-box" id="keyDetailBox"></div>
+      </div>
+
+      <div class="stage-footer">
+        <span></span>
+        <button class="btn btn-primary" onclick="goToStage(2)">Дальше: Этап 2 — Живой курсор &rarr;</button>
+      </div>
+    </section>
+
+    <!-- STAGE 2 -->
+    <section class="stage-panel" id="stage-2">
+      <div class="card">
+        <h2>1. Лаборатория «Живой курсор» — попробуй сам!</h2>
+        <p><strong>Текстовый курсор</strong> — это мигающая вертикальная палочка (<span style="color:#dc2626; font-weight:900;">|</span>). Она показывает точное место, где появится буква, новый абзац или сработает удаление.</p>
+        <p>Потренируйся прямо на экране! Двигай курсор стрелками, удаляй лишнюю букву клавишами <span class="keycap keycap-bs">Backspace</span> или <span class="keycap keycap-del">Delete</span> и раздели строчку на два абзаца клавишей <span class="keycap keycap-enter">Enter &#8629;</span>:</p>
+
+        <div class="editor-screen" id="labScreen"></div>
+
+        <div class="key-toolbar">
+          <button class="vkey-btn vkey-nav" onclick="labMove(-1)">&larr; Влево</button>
+          <button class="vkey-btn vkey-nav" onclick="labMove(1)">Вправо &rarr;</button>
+          <button class="vkey-btn vkey-bs" onclick="labBackspace()">&#8592; Backspace (слева)</button>
+          <button class="vkey-btn vkey-del" onclick="labDelete()">Delete (справа) &#10006;</button>
+          <button class="vkey-btn vkey-enter" onclick="labEnter()">&#8629; Enter (новый абзац)</button>
+          <button class="vkey-btn" onclick="labSpace()">Пробел</button>
+          <button class="vkey-btn vkey-undo" onclick="labUndo()">&#8630; Отмена (Ctrl+Z)</button>
+          <button class="vkey-btn" onclick="labReset()">&#8634; Сброс</button>
+        </div>
+
+        <div class="callout-info" id="labStatus">
+          <strong>Попробуй прямо сейчас:</strong> сотри лишнюю букву <strong>«Ф»</strong> клавишей <strong>Backspace</strong>, подведи курсор к слову «Птицы» и нажми <strong>Enter</strong>, чтобы получился второй абзац!
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>2. Какие 4 ошибки встречаются в тексте и как их исправить?</h2>
+        <div class="err-grid">
+          <div class="err-card">
+            <strong>1. Лишняя буква</strong>
+            Пример: <span class="red-wave">КОМПЬЮЮТЕР</span>.<br>
+            Поставь курсор рядом с лишней буквой и сотри её клавишей <span class="keycap keycap-bs">Backspace</span> или <span class="keycap keycap-del">Delete</span>.
+          </div>
+          <div class="err-card">
+            <strong>2. Пропущенная буква</strong>
+            Пример: <span class="red-wave">СЛНЦЕ</span>.<br>
+            Поставь курсор между буквами <strong>С</strong> и <strong>Л</strong> и напечатай пропущенную букву <strong>О</strong>.
+          </div>
+          <div class="err-card">
+            <strong>3. Неправильная буква</strong>
+            Пример: <span class="red-wave">МАШЫНА</span> &rarr; <strong>МАШИНА</strong>.<br>
+            Сотри неверную букву <strong>Ы</strong> и напечатай на её месте правильную <strong>И</strong>.
+          </div>
+          <div class="err-card">
+            <strong>4. Слипшиеся слова</strong>
+            Пример: <span class="red-wave">ДОБРЫЙДЕНЬ</span>.<br>
+            Поставь курсор между словами и один раз нажми <span class="keycap">Пробел</span>.
+          </div>
+        </div>
+
+        <div class="callout">
+          <strong>Секрет текстового редактора:</strong> если компьютер заметил ошибку в слове, он подчёркивает его <span class="red-wave">красной волнистой линией</span>. А если ты случайно удалил нужное слово — нажми волшебную комбинацию <span class="keycap">Ctrl</span> + <span class="keycap">Z</span>, и оно сразу вернётся!
+        </div>
+      </div>
+
+      <div class="stage-footer">
+        <button class="btn btn-secondary" onclick="goToStage(1)">&larr; Назад к этапу 1</button>
+        <button class="btn btn-primary" onclick="goToStage(3)">Дальше: Этап 3 — Игры-тренажёры &rarr;</button>
+      </div>
+    </section>
+
+    <!-- STAGE 3 -->
+    <section class="stage-panel" id="stage-3">
+      <!-- Practice 1: Paragraph Splitter -->
+      <div class="card">
+        <h2>Тренажёр 1. Раздели рассказ на 3 абзаца!</h2>
+        <p>Все предложения в рассказе про котёнка Рыжика склеились в один ком. Раздели текст на <strong>3 абзаца по смыслу</strong>:</p>
+        <ul>
+          <li><strong>1-й абзац:</strong> знакомство с котёнком Рыжиком дома.</li>
+          <li><strong>2-й абзац:</strong> утренняя прогулка во дворе.</li>
+          <li><strong>3-й абзац:</strong> вечерний отдых на коврике.</li>
+        </ul>
+        <p>Нажимай кнопки <strong>«&#8629; Enter?»</strong> только в тех <strong>двух местах</strong>, где должна начаться новая мысль:</p>
+
+        <div class="story-box" id="storySplitter"></div>
+
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button class="btn btn-primary" onclick="checkStoryTask()">Проверить абзацы</button>
+          <button class="btn btn-secondary" onclick="resetStoryTask()">Сбросить</button>
+        </div>
+        <div class="feedback-box" id="storyFeedback"></div>
+      </div>
+
+      <!-- Practice 2: Backspace vs Delete -->
+      <div class="card">
+        <h2>Тренажёр 2. Кто сотрёт лишнюю букву: Backspace или Delete?</h2>
+        <p>Посмотри внимательно, с какой стороны от красного курсора (<span style="color:#dc2626; font-weight:900;">|</span>) стоит <strong>лишняя неправильная буква</strong>. Выбери нужную клавишу, чтобы одним нажатием исправить слово:</p>
+
+        <div id="bsDelContainer"></div>
+
+        <button class="btn btn-primary" onclick="checkBsDelTask()">Проверить ответы</button>
+        <div class="feedback-box" id="bsDelFeedback"></div>
+      </div>
+
+      <!-- Practice 3: Fix Typos in Sentences -->
+      <div class="card">
+        <h2>Тренажёр 3. Стань редактором — исправь ошибки в предложениях!</h2>
+        <p>В каждом предложении спряталась одна ошибка (пропущена буква, слиплись слова или закралась лишняя буква). Нажми на поле, исправь ошибку и проверь себя:</p>
+
+        <div class="calc-grid">
+          <div class="calc-field">
+            <label for="fix1">1. Пропущена буква:</label>
+            <input type="text" id="fix1" class="text-input" value="Зимой падает пушистый снг.">
+          </div>
+          <div class="calc-field">
+            <label for="fix2">2. Слиплись два слова:</label>
+            <input type="text" id="fix2" class="text-input" value="Котикспит на диване.">
+          </div>
+          <div class="calc-field">
+            <label for="fix3">3. Лишняя буква:</label>
+            <input type="text" id="fix3" class="text-input" value="На столе лежит новая книига.">
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button class="btn btn-primary" onclick="checkFixSentences()">Проверить предложения</button>
+          <button class="btn btn-secondary" onclick="resetFixSentences()">Вернуть исходные</button>
+        </div>
+        <div class="feedback-box" id="fixFeedback"></div>
+      </div>
+
+      <div class="stage-footer">
+        <button class="btn btn-secondary" onclick="goToStage(2)">&larr; Назад к этапу 2</button>
+        <button class="btn btn-primary" onclick="goToStage(4)">Дальше: Этап 4 — Итоговый тест &rarr;</button>
+      </div>
+    </section>
+
+    <!-- STAGE 4 -->
+    <section class="stage-panel" id="stage-4">
+      <div class="card">
+        <h2>Итоговая проверка знаний</h2>
+        <p>Ответь на 6 вопросов, чтобы проверить себя и получить оценку за урок!</p>
+
+        <div class="calc-grid" style="margin-bottom: 16px;">
+          <div class="calc-field">
+            <label for="studentName">Твоё имя и фамилия (по желанию):</label>
+            <input type="text" id="studentName" class="text-input" placeholder="Например: Сидорова Аня">
+          </div>
+          <div class="calc-field">
+            <label for="studentClass">Класс:</label>
+            <input type="text" id="studentClass" class="text-input" value="3 класс">
+          </div>
+        </div>
+
+        <div id="quizContainer"></div>
+
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px;">
+          <button class="btn btn-success" onclick="gradeQuiz()">Проверить тест и узнать оценку!</button>
+          <button class="btn btn-secondary" onclick="resetQuiz()">Очистить ответы</button>
+        </div>
+
+        <!-- Result Screen -->
+        <div class="result-card" id="resultCard">
+          <h2>Твой результат за урок</h2>
+          <p><strong>Предмет:</strong> Информатика &bull; <span id="resClass">3 класс</span></p>
+          <p><strong>Тема урока:</strong> Деление текста на абзацы, исправление ошибок в тексте</p>
+          <p><strong>Дата урока:</strong> 04.12.2026</p>
+          <p id="resStudentRow" style="display: none;"><strong>Ученик:</strong> <span id="resStudentName"></span></p>
+          <hr style="border: none; border-top: 2px solid #bae6fd; margin: 12px 0;">
+          <p><strong>Выполнение тренажёров:</strong> <span id="resPracticeStatus">0 из 3 тренажёров</span></p>
+          <p><strong>Результат итогового теста:</strong> <span id="resScoreText">0 из 6 (0%)</span></p>
+          <div id="resGradeBadge" class="grade-badge grade-5">Оценка: 5 (Отлично!)</div>
+          <p style="font-size: 14px; color: #475569; margin-top: 8px;">Сделай скриншот этого окошка и покажи учителю (или отправь для оценки в журнал).</p>
+          <div style="margin-top: 14px;">
+            <button class="btn btn-primary" onclick="resetQuiz()">Пройти тест ещё раз</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-footer">
+        <button class="btn btn-secondary" onclick="goToStage(3)">&larr; Назад к тренажёрам</button>
+        <span></span>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // Stage Management
+    const stageTitles = {
+      1: "Этап 1 из 4: Что такое абзац и клавиши-помощники",
+      2: "Этап 2 из 4: Лаборатория «Живой курсор» и виды ошибок",
+      3: "Этап 3 из 4: Игры-тренажёры (3 задания)",
+      4: "Этап 4 из 4: Итоговая проверка знаний и оценка"
+    };
+
+    function goToStage(num) {
+      document.querySelectorAll('.stage-panel').forEach(function(p) {
+        p.classList.remove('active');
+      });
+      document.getElementById('stage-' + num).classList.add('active');
+
+      document.querySelectorAll('.tab-btn').forEach(function(btn) {
+        var s = Number(btn.getAttribute('data-stage'));
+        btn.classList.toggle('active', s === num);
+        if (s < num) btn.classList.add('done');
+      });
+
+      document.getElementById('stageLabel').textContent = stageTitles[num];
+      document.getElementById('progressPercent').textContent = (num * 25) + '%';
+      document.getElementById('progressFill').style.width = (num * 25) + '%';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Stage 1: Mind Map Keys
+    const keyNodesData = [
+      {
+        title: "Клавиша Enter \u21B5 — делит текст на абзацы",
+        body: "<p>Поставь курсор перед словом, с которого должна начинаться новая мысль, и нажми <span class='keycap keycap-enter'>Enter &#8629;</span>. Часть текста справа сразу перепрыгнет на новую строку — получится <strong>новый абзац</strong>!</p>"
+      },
+      {
+        title: "Клавиша Backspace \u2190 — стирает СЛЕВА от курсора",
+        body: "<p>На клавише нарисована стрелка влево. Она «съедает» одну букву <strong>слева</strong> от мигающего курсора.</p><p><strong>Секрет:</strong> если поставить курсор в самое начало нового абзаца и нажать <span class='keycap keycap-bs'>Backspace</span>, два абзаца снова склеятся в один!</p>"
+      },
+      {
+        title: "Клавиша Delete (Del) — стирает СПРАВА от курсора",
+        body: "<p>Клавиша <span class='keycap keycap-del'>Delete</span> удаляет одну букву <strong>справа</strong> от курсора (как будто подтягивает правую букву к себе и убирает её).</p><p>Если поставить курсор в самый конец первого абзаца и нажать <strong>Delete</strong>, второй абзац подтянется к нему наверх.</p>"
+      },
+      {
+        title: "Клавиши-стрелки \u2190 \u2191 \u2193 \u2192 — перемещают курсор",
+        body: "<p>Стрелки позволяют быстро и точно подвести мигающий курсор к любой ошибочной букве в слове, ничего при этом не удаляя. Также курсор можно поставить щелчком левой кнопки мыши.</p>"
+      },
+      {
+        title: "Пробел и волшебная отмена (Ctrl + Z)",
+        body: "<ul><li><span class='keycap'>Пробел</span> — самая длинная клавиша внизу клавиатуры. Ставит ровно один пустой промежуток между словами.</li><li><span class='keycap'>Ctrl</span> + <span class='keycap'>Z</span> — отменяет последнее ошибочное действие (возвращает случайно стёртое слово или абзац).</li></ul>"
+      }
+    ];
+
+    function selectKeyNode(index, btnEl) {
+      document.querySelectorAll('#keyNodes .mm-node').forEach(function(b) {
+        b.classList.remove('selected');
+      });
+      if (btnEl) btnEl.classList.add('selected');
+      var item = keyNodesData[index];
+      document.getElementById('keyDetailBox').innerHTML = "<h4>" + item.title + "</h4>" + item.body;
+    }
+
+    // Stage 2: Live Cursor Lab (with Undo stack)
+    const labInitialText = "СветитФ яркое солнце.Птицы поют песни.";
+    let labText = labInitialText;
+    let labCursor = 7; // right after 'Ф'
+    let labHistory = [];
+
+    function pushLabHistory() {
+      labHistory.push({ text: labText, cursor: labCursor });
+      if (labHistory.length > 30) labHistory.shift();
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    function renderLab() {
+      var before = escapeHtml(labText.slice(0, labCursor));
+      var after = escapeHtml(labText.slice(labCursor));
+      document.getElementById('labScreen').innerHTML = before + '<span class="cursor-bar"></span>' + after;
+    }
+
+    function labMove(delta) {
+      labCursor = Math.max(0, Math.min(labText.length, labCursor + delta));
+      renderLab();
+      document.getElementById('labStatus').innerHTML = "<strong>Курсор сдвинулся!</strong> Сейчас он стоит на позиции " + labCursor + ".";
+    }
+
+    function labBackspace() {
+      if (labCursor === 0) {
+        document.getElementById('labStatus').innerHTML = "<strong>Слева пусто!</strong> Курсор в самом начале текста — удалять слева нечего.";
+        return;
+      }
+      pushLabHistory();
+      var removed = labText.charAt(labCursor - 1);
+      labText = labText.slice(0, labCursor - 1) + labText.slice(labCursor);
+      labCursor--;
+      renderLab();
+      var label = (removed === "\n") ? "перенос абзаца (абзацы склеились!)" : (removed === " " ? "пробел" : "букву «" + escapeHtml(removed) + "»");
+      document.getElementById('labStatus').innerHTML = "<strong>Сработала клавиша Backspace!</strong> Удалила слева: " + label + ".";
+    }
+
+    function labDelete() {
+      if (labCursor >= labText.length) {
+        document.getElementById('labStatus').innerHTML = "<strong>Справа пусто!</strong> Курсор в самом конце текста — удалять справа нечего.";
+        return;
+      }
+      pushLabHistory();
+      var removed = labText.charAt(labCursor);
+      labText = labText.slice(0, labCursor) + labText.slice(labCursor + 1);
+      renderLab();
+      var label = (removed === "\n") ? "перенос абзаца (абзацы склеились!)" : (removed === " " ? "пробел" : "букву «" + escapeHtml(removed) + "»");
+      document.getElementById('labStatus').innerHTML = "<strong>Сработала клавиша Delete!</strong> Удалила справа: " + label + ".";
+    }
+
+    function labEnter() {
+      pushLabHistory();
+      labText = labText.slice(0, labCursor) + "\n" + labText.slice(labCursor);
+      labCursor++;
+      renderLab();
+      document.getElementById('labStatus').innerHTML = "<strong>Сработала клавиша Enter \u21B5!</strong> Текст разделился на новый абзац.";
+    }
+
+    function labSpace() {
+      pushLabHistory();
+      labText = labText.slice(0, labCursor) + " " + labText.slice(labCursor);
+      labCursor++;
+      renderLab();
+      document.getElementById('labStatus').innerHTML = "<strong>Вставлен Пробел!</strong> Слова аккуратно отделились друг от друга.";
+    }
+
+    function labUndo() {
+      if (labHistory.length === 0) {
+        document.getElementById('labStatus').innerHTML = "<strong>Отменять пока нечего!</strong> Сначала попробуй что-нибудь удалить или разделить.";
+        return;
+      }
+      var prev = labHistory.pop();
+      labText = prev.text;
+      labCursor = prev.cursor;
+      renderLab();
+      document.getElementById('labStatus').innerHTML = "<strong>Сработала отмена (Ctrl + Z)!</strong> Последнее действие отменено.";
+    }
+
+    function labReset() {
+      labHistory = [];
+      labText = labInitialText;
+      labCursor = 7;
+      renderLab();
+      document.getElementById('labStatus').innerHTML = "<strong>Текст восстановлен!</strong> Попробуй стереть лишнюю «Ф» клавишей Backspace и перенести предложение про птиц на новый абзац.";
+    }
+
+    // Stage 3 — Practice 1: Story Paragraph Splitter
+    const storyChunks = [
+      "У Пети живёт пушистый котёнок Рыжик.",
+      "Он очень любит играть с клубком ниток.",
+      "Однажды утром Рыжик выбежал во двор.",
+      "Там он увидел на скамейке смешного воробья.",
+      "Вечером котёнок устал и сладко уснул на мягком коврике."
+    ];
+    let splitFlags = [false, false, false, false];
+    let practiceSolved = [false, false, false];
+
+    function renderStorySplitter() {
+      var box = document.getElementById('storySplitter');
+      var html = '<span class="para-indent"></span>' + storyChunks[0];
+      for (var i = 0; i < 4; i++) {
+        var active = splitFlags[i];
+        html += '<button class="enter-toggle ' + (active ? 'active' : '') + '" onclick="toggleSplit(' + i + ')">' + (active ? '&#8629; Новый абзац' : '&#8629; Enter?') + '</button>';
+        if (active) {
+          html += '<span class="para-break"></span><span class="para-indent"></span>';
+        } else {
+          html += ' ';
+        }
+        html += storyChunks[i + 1];
+      }
+      box.innerHTML = html;
+    }
+
+    function toggleSplit(idx) {
+      splitFlags[idx] = !splitFlags[idx];
+      renderStorySplitter();
+    }
+
+    function resetStoryTask() {
+      splitFlags = [false, false, false, false];
+      document.getElementById('storyFeedback').className = "feedback-box";
+      renderStorySplitter();
+    }
+
+    function checkStoryTask() {
+      var fb = document.getElementById('storyFeedback');
+      if (!splitFlags[0] && splitFlags[1] && !splitFlags[2] && splitFlags[3]) {
+        fb.className = "feedback-box ok";
+        fb.textContent = "Умница! Получилось ровно 3 красивых абзаца по смыслу: про котёнка дома, про прогулку во дворе и про вечерний отдых!";
+        practiceSolved[0] = true;
+      } else {
+        fb.className = "feedback-box err";
+        fb.textContent = "Пока не совсем точно. Посмотри: 2-й абзац начинается со слов «Однажды утром...», а 3-й — со слов «Вечером котёнок...». Нажми «Enter?» только в этих двух местах!";
+      }
+    }
+
+    // Stage 3 — Practice 2: Backspace vs Delete
+    const bsDelData = [
+      { id: 0, left: "КНИГВ", right: "А", target: "КНИГА", ans: "bs" },
+      { id: 1, left: "ШКО", right: "ПЛА", target: "ШКОЛА", ans: "del" },
+      { id: 2, left: "КОМПЬЮ", right: "ЖТЕР", target: "КОМПЬЮТЕР", ans: "del" },
+      { id: 3, left: "СОЛНЦФ", right: "Е", target: "СОЛНЦЕ", ans: "bs" },
+      { id: 4, left: "ТЕТРАДЬ", right: "М", target: "ТЕТРАДЬ", ans: "del" },
+      { id: 5, left: "УРОКЗ", right: "И", target: "УРОКИ", ans: "bs" }
+    ];
+    const userBsDel = {};
+
+    function renderBsDelTask() {
+      var container = document.getElementById('bsDelContainer');
+      container.innerHTML = bsDelData.map(function(item) {
+        return '<div class="word-task-item">' +
+          '<div>' +
+            '<div class="word-display">' + item.left + '<span style="color:#dc2626; font-weight:900;">|</span>' + item.right + '</div>' +
+            '<div class="word-hint">Нужно получить слово: <strong>' + item.target + '</strong></div>' +
+          '</div>' +
+          '<div class="sort-btns">' +
+            '<button class="choice-pill" id="bd-' + item.id + '-bs" onclick="pickBsDel(' + item.id + ', \'bs\')">&#8592; Backspace (слева)</button>' +
+            '<button class="choice-pill" id="bd-' + item.id + '-del" onclick="pickBsDel(' + item.id + ', \'del\')">Delete (справа) &#10006;</button>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    function pickBsDel(id, val) {
+      userBsDel[id] = val;
+      document.getElementById('bd-' + id + '-bs').classList.toggle('picked', val === 'bs');
+      document.getElementById('bd-' + id + '-del').classList.toggle('picked', val === 'del');
+    }
+
+    function checkBsDelTask() {
+      var fb = document.getElementById('bsDelFeedback');
+      if (Object.keys(userBsDel).length < bsDelData.length) {
+        fb.className = "feedback-box err";
+        fb.textContent = "Выбери клавишу для всех 6 слов, прежде чем проверять!";
+        return;
+      }
+      var correct = 0;
+      bsDelData.forEach(function(item) {
+        if (userBsDel[item.id] === item.ans) correct++;
+      });
+      if (correct === bsDelData.length) {
+        fb.className = "feedback-box ok";
+        fb.textContent = "Превосходно! Все 6 слов исправлены правильно (6 из 6)! Ты отлично различаешь Backspace и Delete.";
+        practiceSolved[1] = true;
+      } else {
+        fb.className = "feedback-box err";
+        fb.textContent = "Верно " + correct + " из 6. Вспомни правило: Backspace стирает букву СЛЕВА от красной палочки |, а Delete — СПРАВА от неё.";
+      }
+    }
+
+    // Stage 3 — Practice 3: Fix Sentences
+    function normalizeText(s) {
+      return s.trim().replace(/\s+/g, ' ').replace(/\.$/, '').toLowerCase();
+    }
+
+    function resetFixSentences() {
+      document.getElementById('fix1').value = "Зимой падает пушистый снг.";
+      document.getElementById('fix2').value = "Котикспит на диване.";
+      document.getElementById('fix3').value = "На столе лежит новая книига.";
+      document.getElementById('fixFeedback').className = "feedback-box";
+    }
+
+    function checkFixSentences() {
+      var f1 = normalizeText(document.getElementById('fix1').value);
+      var f2 = normalizeText(document.getElementById('fix2').value);
+      var f3 = normalizeText(document.getElementById('fix3').value);
+      var fb = document.getElementById('fixFeedback');
+
+      var ok1 = (f1 === "зимой падает пушистый снег");
+      var ok2 = (f2 === "котик спит на диване");
+      var ok3 = (f3 === "на столе лежит новая книга");
+
+      if (ok1 && ok2 && ok3) {
+        fb.className = "feedback-box ok";
+        fb.textContent = "Блестяще! Все три предложения исправлены без единой ошибки! Ты настоящий редактор!";
+        practiceSolved[2] = true;
+      } else {
+        var hints = [];
+        if (!ok1) hints.push("в 1-м слове «снг» пропущена буква «е» (снег)");
+        if (!ok2) hints.push("во 2-м нужен пробел между словами «Котик» и «спит»");
+        if (!ok3) hints.push("в 3-м в слове «книига» убери одну лишнюю букву «и» (книга)");
+        fb.className = "feedback-box err";
+        fb.textContent = "Осталось чуть-чуть поправить: " + hints.join("; ") + ".";
+      }
+    }
+
+    // Stage 4: Quiz Data (6 questions for 3rd grade)
+    const quizData = [
+      {
+        type: "single",
+        q: "1. Какую клавишу нужно нажать, чтобы разделить текст и начать новый абзац?",
+        options: [
+          "Пробел",
+          "Enter",
+          "Shift",
+          "Delete"
+        ],
+        answer: 1,
+        explain: "Клавиша Enter переносит курсор на новую строку и начинает новый абзац."
+      },
+      {
+        type: "single",
+        q: "2. Какую букву удаляет клавиша Backspace?",
+        options: [
+          "Букву СЛЕВА от курсора",
+          "Букву СПРАВА от курсора",
+          "Сразу всё предложение",
+          "Она ничего не удаляет, а только двигает курсор"
+        ],
+        answer: 0,
+        explain: "На клавише Backspace стрелка указывает влево — она стирает символ СЛЕВА от курсора."
+      },
+      {
+        type: "single",
+        q: "3. Какую букву удаляет клавиша Delete?",
+        options: [
+          "Букву СЛЕВА от курсора",
+          "Букву СПРАВА от курсора",
+          "Самую первую букву в тексте",
+          "Пробел в конце текста"
+        ],
+        answer: 1,
+        explain: "Клавиша Delete удаляет символ СПРАВА от мигающего курсора."
+      },
+      {
+        type: "multi",
+        q: "4. Выбери ДВА верных правила работы с текстом на компьютере:",
+        options: [
+          "Между двумя словами ставят ровно один пробел",
+          "Клавишу Enter нужно нажимать в конце каждой строчки, даже внутри одного предложения",
+          "Абзац — это часть текста, в которой выражена одна законченная мысль",
+          "Если случайно удалил слово, его никак нельзя вернуть обратно"
+        ],
+        answers: [0, 2],
+        explain: "Между словами ставят 1 пробел, а Enter нажимают только в конце абзаца (а не каждой строки). Удалённое слово можно вернуть комбинацией Ctrl + Z."
+      },
+      {
+        type: "single",
+        q: "5. Как текстовый редактор обычно подчёркивает слово, в котором допущена орфографическая ошибка (опечатка)?",
+        options: [
+          "Красной волнистой линией",
+          "Жёлтой пунктирной линией",
+          "Слово просто исчезает с экрана",
+          "Вокруг слова рисуется звёздочка"
+        ],
+        answer: 0,
+        explain: "Ошибки в написании слов текстовые редакторы подчёркивают красной волнистой линией."
+      },
+      {
+        type: "text",
+        q: "6. Какое слово получится, если в записи «МЕДВ|ЬЕДЬ» один раз нажать клавишу Delete? (Напиши получившееся слово)",
+        validAnswers: ["медведь"],
+        explain: "Курсор стоит перед лишним мягким знаком «Ь». Клавиша Delete сотрёт «Ь» справа от курсора, и получится слово МЕДВЕДЬ!"
+      }
+    ];
+
+    function renderQuiz() {
+      var container = document.getElementById('quizContainer');
+      container.innerHTML = quizData.map(function(item, idx) {
+        var inputsHtml = "";
+        if (item.type === "single") {
+          inputsHtml = item.options.map(function(opt, oIdx) {
+            return '<label class="option-label">' +
+              '<input type="radio" name="q_' + idx + '" value="' + oIdx + '">' +
+              '<span>' + opt + '</span>' +
+            '</label>';
+          }).join('');
+        } else if (item.type === "multi") {
+          inputsHtml = item.options.map(function(opt, oIdx) {
+            return '<label class="option-label">' +
+              '<input type="checkbox" name="q_' + idx + '" value="' + oIdx + '">' +
+              '<span>' + opt + '</span>' +
+            '</label>';
+          }).join('');
+        } else if (item.type === "text") {
+          inputsHtml = '<input type="text" id="q_txt_' + idx + '" class="text-input" placeholder="Напиши слово здесь...">';
+        }
+        return '<div class="quiz-question" id="q_block_' + idx + '">' +
+          '<h4>' + item.q + '</h4>' +
+          inputsHtml +
+          '<div class="q-explain" id="q_exp_' + idx + '"></div>' +
+        '</div>';
+      }).join('');
+    }
+
+    function gradeQuiz() {
+      var score = 0;
+
+      quizData.forEach(function(item, idx) {
+        var expEl = document.getElementById('q_exp_' + idx);
+        var isCorrect = false;
+
+        if (item.type === "single") {
+          var checked = document.querySelector('input[name="q_' + idx + '"]:checked');
+          if (checked && Number(checked.value) === item.answer) {
+            isCorrect = true;
+          }
+        } else if (item.type === "multi") {
+          var checkedNodes = Array.prototype.slice.call(document.querySelectorAll('input[name="q_' + idx + '"]:checked'));
+          var vals = checkedNodes.map(function(n) { return Number(n.value); }).sort(function(a, b) { return a - b; });
+          var expected = item.answers.slice().sort(function(a, b) { return a - b; });
+          if (vals.length === expected.length && vals.every(function(v, i) { return v === expected[i]; })) {
+            isCorrect = true;
+          }
+        } else if (item.type === "text") {
+          var raw = (document.getElementById('q_txt_' + idx).value || "").trim().toLowerCase();
+          if (item.validAnswers.indexOf(raw) !== -1) {
+            isCorrect = true;
+          }
+        }
+
+        if (isCorrect) {
+          score++;
+          expEl.className = "q-explain correct";
+          expEl.innerHTML = "<strong>Правильно!</strong> " + item.explain;
+        } else {
+          expEl.className = "q-explain wrong";
+          expEl.innerHTML = "<strong>Не совсем так.</strong> " + item.explain;
+        }
+      });
+
+      var total = quizData.length;
+      var pct = Math.round((score / total) * 100);
+      var gradeText = "";
+      var gradeClass = "";
+
+      if (pct >= 83) {
+        gradeText = "Оценка: 5 (Отлично! Молодец!)";
+        gradeClass = "grade-5";
+      } else if (pct >= 66) {
+        gradeText = "Оценка: 4 (Хорошо!)";
+        gradeClass = "grade-4";
+      } else if (pct >= 50) {
+        gradeText = "Оценка: 3 (Старайся ещё!)";
+        gradeClass = "grade-3";
+      } else {
+        gradeText = "Оценка: 2 (Повтори урок и попробуй снова)";
+        gradeClass = "grade-2";
+      }
+
+      var sName = document.getElementById('studentName').value.trim();
+      var sClass = document.getElementById('studentClass').value.trim() || "3 класс";
+      var practiceCount = practiceSolved.filter(Boolean).length;
+
+      document.getElementById('resClass').textContent = sClass;
+      if (sName) {
+        document.getElementById('resStudentName').textContent = sName;
+        document.getElementById('resStudentRow').style.display = "block";
+      } else {
+        document.getElementById('resStudentRow').style.display = "none";
+      }
+
+      document.getElementById('resPracticeStatus').textContent = practiceCount + " из 3 тренажёров выполнено";
+      document.getElementById('resScoreText').textContent = score + " из " + total + " баллов (" + pct + "%)";
+
+      var badge = document.getElementById('resGradeBadge');
+      badge.textContent = gradeText;
+      badge.className = "grade-badge " + gradeClass;
+
+      var resCard = document.getElementById('resultCard');
+      resCard.classList.add('visible');
+      resCard.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function resetQuiz() {
+      renderQuiz();
+      document.getElementById('resultCard').classList.remove('visible');
+    }
+
+    // Initialize interactive blocks on load
+    selectKeyNode(0, document.querySelector('#keyNodes .mm-node'));
+    renderLab();
+    renderStorySplitter();
+    renderBsDelTask();
+    renderQuiz();
+  </script>
+</body>
+</html>
